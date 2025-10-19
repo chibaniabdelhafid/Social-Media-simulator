@@ -1,0 +1,60 @@
+
+class user:
+    def __init__(self, name,followers,nbposts):
+        self.name = name
+        self.followers = followers
+        self.nbposts = nbposts
+
+    def follow(self, other):
+        other.followers.append(self.name)
+
+    def post(self):
+        self.nbposts += 1
+
+    def affiche(self,alert):
+        print(alert)  
+
+def main():
+    #hna c la partie win rani ngerer la creation du compte w sign in
+    print("================================================================bienvenue dans notre reseau social===================================================")
+    id = input("Donnez un nom a votre compte:")
+    mot_de_passe = input("Donnez un mot de passe a votre compte:")
+    user1 = user(id,["amal","rami","moahmed","brahim"],2)
+    print("================================================================================================================================================================")
+    print("✅votre compte est cree avec succes✅")
+    print("==================================================Connectez vous a votre compte==============================================================")
+    input_name = input("Nom d'utilisateur:")
+    input_password = input("Mot de passe:")
+    while input_name != user1.name or input_password != mot_de_passe:
+        print("❌Nom d'utilisateur ou mot de passe incorrect. Veuillez reessayer.❌")
+        input_name = input("Nom d'utilisateur:")
+        input_password = input("Mot de passe:")
+
+    print("================================================================================================================================================================")
+    print("✅Connexion reussie!✅")    
+    print("================================================================================================================================================================")
+    #fin de la partie creation and sign in
+
+    #debut du simulateurde social media
+    user2 = user("stella",["akram","bedrou","alice"],6)
+    
+    
+    print("les followers de",user1.name,"sont",user1.followers)
+    print("les followers de",user2.name,"sont",user2.followers)
+
+    #nb followers and following after follow
+    user1.follow(user2)
+   
+    print("la liste des followers apres les abonnement",user2.followers) 
+    print("la liste des followers apres les abonnement",user1.following)
+
+    #le poste
+    user2.post()
+    print("les nombre de poste de",user2.name,"est",user2.nbposts)
+    if user1.name in user2.followers:
+        user1.affiche(user2.name+"a poste un nv poste")
+
+    else:
+        print(user1.name+" n'est pas abboner a"+user2.name)
+
+main()
